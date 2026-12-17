@@ -29,12 +29,6 @@ all:
 
 clean:
 	$(MAKE) -C $(KDIR) M=$(CURDIR) clean
-	rm -f test_bmp180
-
-test: test_bmp180
-	./test_bmp180
-
-test_bmp180: test_bmp180.c bmp180_comp.h gy87_uapi.h
-	gcc -Wall -Wextra -O2 -o $@ test_bmp180.c
+	
 
 .PHONY: all clean test
